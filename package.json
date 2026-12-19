@@ -1,0 +1,10 @@
+{
+  "name": "tarick-md-pairing",
+  "main": "pairing.js",
+  "scripts": { "start": "node pairing.js" },
+  "dependencies": {
+    "@whiskeysockets/baileys": "latest",
+    "pino": "latest",
+    "express": "latest"
+  }
+}
