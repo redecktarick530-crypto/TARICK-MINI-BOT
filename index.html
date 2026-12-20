@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TARICK MD - Pair Site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#000;color:#fff;text-align:center;font-family:sans-serif;padding:15px;margin:0}
+.box{max-width:380px;margin:auto}
+.dp{width:230px;height:230px;border-radius:50%;border:3px solid #ff0000;object-fit:cover;box-shadow:0 0 30px #ff0000;background:#000;margin-top:20px}
+h1{color:#ff2222;font-size:30px;margin:15px 0 5px}
+.pair-box{border:2px solid #ff0000;border-radius:12px;padding:20px;margin-top:15px;background:#0a0000}
+input{width:90%;padding:13px;border-radius:8px;border:1px solid #ff0000;background:#000;color:#fff;text-align:center;font-size:16px;outline:none}
+button{background:#ff0000;color:#fff;padding:13px 30px;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin-top:12px;width:90%}
+.code{font-size:32px;color:#22ff88;margin:15px}
+</style>
+</head>
+<body>
+<div class="box">
+<img class="dp" src="IMG-20261220-WA0015.webp" />
+<h1>🔥 TARICK MD 🔥</h1>
+<p>PAIR SITE - PATA CODE</p>
+<div class="pair-box">
+<input id="num" placeholder="255785558534" inputmode="numeric" />
+<br>
+<button onclick="getCode()">PATA CODE</button>
+<div id="out"></div>
+</div>
+<p style="font-size:12px;color:#aaa">1. Weka namba bila +<br>2. Bonyeza PATA CODE<br>3. WhatsApp > Linked Devices > Link with Phone Number</p>
+<p style="font-size:12px">Made by MR TARICK 👑</p>
+</div>
+<script>
+async function getCode(){
+let n=document.getElementById('num').value.replace(/[^0-9]/g,'');
+if(n.length<10){ alert('Weka namba sahihi!'); return; }
+document.getElementById('out').innerHTML='⏳ Inatengeneza Code... subiri sekunde 10...';
+try{
+let r=await fetch('/pair?number='+n);
+let d=await r.json();
+if(d.code){ document.getElementById('out').innerHTML='<div class="code">'+d.code+'</div><p>Copy Code - weka WhatsApp!</p>'; }
+else document.getElementById('out').innerHTML='❌ '+d.error;
+}catch(e){ document.getElementById('out').innerHTML='❌ Server haijaamka, jaribu tena sekunde 20'; }
+}
+</script>
+</body>
+</html>
